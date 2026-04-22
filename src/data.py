@@ -11,8 +11,9 @@ import requests
 TARGET_COLUMN = "TenYearCHD"
 
 DATASET_URLS: Iterable[str] = (
-    "https://raw.githubusercontent.com/selva86/datasets/master/Framingham.csv",
-    "https://raw.githubusercontent.com/kk7nc/Text_Classification/master/test_data/framingham.csv",
+    "https://raw.githubusercontent.com/OpenMined/TenSEAL/main/tutorials/data/framingham.csv",
+    "https://raw.githubusercontent.com/OpenMined/TenSEAL/master/tutorials/data/framingham.csv",
+    "https://raw.githubusercontent.com/dark-peak-analytics/R4ScHARR/master/data/df_framingham.csv",
 )
 
 
@@ -28,7 +29,9 @@ def download_dataset(output_path: Path) -> Path:
             response = requests.get(url, timeout=30)
             response.raise_for_status()
             output_path.write_bytes(response.content)
-            return output_path
+            preview_df = pd.read_csv(output_path, nrows=10)
+            if TARGET_COLUMN in preview_df.columns:
+                return output_path
         except Exception as exc:  # noqa: BLE001
             last_error = exc
 
